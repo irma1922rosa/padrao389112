@@ -45,7 +45,7 @@
         "Modo Livre para desenhar padrões sem salvar nada",
         "Modo Treinar com sequência de acertos",
         "Simulação de tela de bloqueio com relógio e data atuais",
-        "Modo azul, tema Jurandir (Android 7.0 Nougat) e velocidade do traço configurável"
+        "Modo azul, tema Jurandir (Android 7.0 Nougat), modo Auto e velocidade do traço configurável"
       ]
     },
     {
@@ -69,7 +69,7 @@
         {
           "@type": "Question",
           "name": "O site salva o padrão que eu desenho?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Não. Tudo acontece no seu navegador: nenhum padrão desenhado é salvo ou enviado. Só as configurações de modo azul, tema Jurandir e velocidade do traço ficam guardadas no próprio aparelho." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. Tudo acontece no seu navegador: nenhum padrão desenhado é salvo ou enviado. Só as configurações de modo azul, tema Jurandir, velocidade do traço e Auto (ligado ou desligado, quantidade e tamanho escolhido) ficam guardadas no próprio aparelho." }
         },
         {
           "@type": "Question",
@@ -211,6 +211,23 @@
   .switch input:checked + .track { background: #2e5fe8; }
   .switch input:checked + .track::after { transform: translateX(22px); }
   .cfg-section { margin-top: 22px; }
+  /* Auto: interruptor + caixinha de quantidade ao lado; Escolher embaixo */
+  .auto-controls { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  #cfg-auto-count {
+    width: 66px; padding: 9px 6px; font-size: 16px; text-align: center; font-family: inherit;
+    color: inherit; background: rgba(127,127,127,.14);
+    border: 1px solid rgba(127,127,127,.55); border-radius: 12px; outline: none;
+  }
+  #cfg-auto-count:focus { border-color: #2e5fe8; }
+  #cfg-auto-count[hidden] { display: none; }
+  .choose-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .choose-btn {
+    border-radius: 20px; padding: 8px 14px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: inherit;
+    border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff;
+  }
+  body.blue .choose-btn { background: rgba(38,50,56,.06); border-color: rgba(38,50,56,.35); color: #263238; }
+  .choose-btn.sel { background: #2e5fe8; border-color: #2e5fe8; color: #fff; }
+  body.blue .choose-btn.sel { background: #2e5fe8; border-color: #2e5fe8; color: #fff; }
   input[type="range"] { width: 100%; margin: 12px 0 4px; accent-color: #2e5fe8; height: 28px; }
   .speed-ends { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.65); }
   body.blue .speed-ends { color: rgba(33,33,33,.6); }
@@ -303,7 +320,8 @@
   /* ===== Tema 🐱 Jurandir: visual Android 7.0 Nougat =====
      Papel de parede rosa/roxo do AOSP + véu escuro + fonte Roboto (Nougat),
      botões flat Material, diálogos brancos com acento verde-azulado #00796b.
-     Ligado, manda no visual; o modo azul continua guardado e volta ao desligar. */
+     Ligado, manda no visual (papel de parede etc.); o modo azul pode ficar
+     ligado junto: branco enquanto faz, azul ao terminar, vermelho se errar. */
   body.jurandir {
     --jurandir-wall: url(data:image/webp;base64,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);
     background: #26142b; color: #fff; color-scheme: dark;
@@ -339,6 +357,8 @@
   body.jurandir .status { color: #fff; }
   body.jurandir .streak { color: #ffd54f; }
   body.jurandir #path-text { color: #fff; font-weight: 400; }
+  /* Jurandir + modo azul juntos: o caminho acompanha o azul do padrão pronto */
+  body.jurandir.blue #path-text { color: #8db8ff; }
   body.jurandir #path-label { color: rgba(255,255,255,.78); }
   body.jurandir #btn-gear { color: #fff; border-radius: 50%; }
   body.jurandir #btn-gear:active { background: rgba(255,255,255,.13); }
@@ -362,6 +382,14 @@
   body.jurandir .switch input:checked + .track { background: #80cbc4; }
   body.jurandir .switch input:checked + .track::after { background: #00796b; transform: translateX(20px); }
   body.jurandir input[type="range"] { accent-color: #00796b; }
+  body.jurandir #cfg-auto-count { border-radius: 2px; background: #fff; border-color: #bdbdbd; }
+  body.jurandir #cfg-auto-count:focus { border-color: #00796b; }
+  body.jurandir .choose-btn {
+    border: 1px solid #bdbdbd; border-radius: 2px; background: transparent; color: #202124;
+    text-transform: uppercase; letter-spacing: .02em; font-size: 14px; min-height: 40px;
+  }
+  body.jurandir .choose-btn:active { background: rgba(0,0,0,.06); }
+  body.jurandir .choose-btn.sel { background: #00796b; border-color: #00796b; color: #fff; }
   body.jurandir .speed-ends { color: #626262; }
   body.jurandir .cfg-btn {
     border: 0; border-radius: 2px; background: transparent; color: #00796b;
@@ -433,16 +461,40 @@
     <div class="cfg-row">
       <div>
         <div class="cfg-label">Modo azul 🔵</div>
-        <div class="sub">Desligado: branco estilo Android 7. Ligado: fundo claro, branco enquanto desenha e azul ao terminar.</div>
+        <div class="sub">Branco enquanto faz, azul ao terminar e vermelho se errar. Sem o Jurandir, o fundo fica claro; com o Jurandir ligado, funciona junto, sobre o papel de parede.</div>
       </div>
       <label class="switch"><input type="checkbox" id="cfg-blue"><span class="track"></span></label>
     </div>
     <div class="cfg-row">
       <div>
         <div class="cfg-label">🐱 Jurandir</div>
-        <div class="sub">Visual do Android 7.0 Nougat: papel de parede rosa/roxo e fonte Roboto. Ligado, ele manda no visual; o modo azul volta ao desligar.</div>
+        <div class="sub">Visual do Android 7.0 Nougat: papel de parede rosa/roxo e fonte Roboto. Pode usar junto com o modo azul.</div>
       </div>
       <label class="switch"><input type="checkbox" id="cfg-jurandir"><span class="track"></span></label>
+    </div>
+    <div class="cfg-row">
+      <div>
+        <div class="cfg-label">Auto</div>
+        <div class="sub">Ao fechar as configurações, faz padrões aleatórios sozinho, um depois do outro, na quantidade ao lado. Toque na grade ou num botão para parar.</div>
+      </div>
+      <div class="auto-controls">
+        <input id="cfg-auto-count" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="10" hidden
+               aria-label="Quantidade de padrões do Auto" title="Quantidade de padrões (1 a 999)">
+        <label class="switch"><input type="checkbox" id="cfg-auto"><span class="track"></span></label>
+      </div>
+    </div>
+    <div>
+      <div class="cfg-label">Escolher</div>
+      <div class="choose-btns" id="auto-choose" role="group" aria-label="Tipo de padrão do Auto">
+        <button class="choose-btn" type="button" data-auto-size="0">Aleatório</button>
+        <button class="choose-btn" type="button" data-auto-size="4">4</button>
+        <button class="choose-btn" type="button" data-auto-size="5">5</button>
+        <button class="choose-btn" type="button" data-auto-size="6">6</button>
+        <button class="choose-btn" type="button" data-auto-size="7">7</button>
+        <button class="choose-btn" type="button" data-auto-size="8">8</button>
+        <button class="choose-btn" type="button" data-auto-size="9">9</button>
+      </div>
+      <div class="sub" id="auto-choose-sub"></div>
     </div>
     <div class="cfg-section">
       <div class="cfg-label">Velocidade do traço da animação</div>
@@ -512,7 +564,7 @@
   <h3>Modo Treinar</h3>
   <p>No modo <strong>Treinar</strong>, você desenha um padrão e depois precisa repeti-lo várias vezes seguidas. Cada acerto soma na sua sequência 🔥; se errar, perde a sequência e pode escolher outro padrão. É o jeito de decorar uma senha padrão nova antes de usar no celular.</p>
   <h3>⚙️ Configurações e Tela de Bloqueio</h3>
-  <p>Na engrenagem você liga o <strong>modo azul</strong> ou o tema <strong>🐱 Jurandir</strong>, com o visual do Android 7.0 Nougat (papel de parede rosa/roxo e fonte Roboto) (fundo claro, padrão branco enquanto desenha e azul ao terminar), ajusta a <strong>velocidade do traço</strong> da animação — de quase parado a praticamente instantâneo, com botão para redefinir — e entra na <strong>Tela de Bloqueio</strong>: escolha e confirme um padrão e o site mostra uma tela de bloqueio com relógio e data atuais, que só abre desenhando o padrão certo. É uma simulação no navegador e o padrão não fica salvo.</p>
+  <p>Na engrenagem você liga o <strong>modo azul</strong> (fundo claro, padrão branco enquanto desenha e azul ao terminar) e/ou o tema <strong>🐱 Jurandir</strong>, com o visual do Android 7.0 Nougat (papel de parede rosa/roxo e fonte Roboto) — os dois funcionam juntos: no Jurandir com o azul ligado, o padrão fica branco enquanto você faz, azul ao terminar e vermelho se errar. Também dá para ligar o <strong>Auto</strong>: escolha quantos padrões ele deve fazer sozinho, um depois do outro, e em <strong>Escolher</strong> decida se são aleatórios entre os 389.112 ou sempre com 4, 5, 6, 7, 8 ou 9 pontos; ao fechar as configurações, ele começa. Você ainda ajusta a <strong>velocidade do traço</strong> da animação — de quase parado a praticamente instantâneo, com botão para redefinir — e entra na <strong>Tela de Bloqueio</strong>: escolha e confirme um padrão e o site mostra uma tela de bloqueio com relógio e data atuais, que só abre desenhando o padrão certo. É uma simulação no navegador e o padrão não fica salvo.</p>
 
   <h2>Perguntas frequentes</h2>
   <details>
@@ -525,7 +577,7 @@
   </details>
   <details>
     <summary>O site salva ou envia o padrão que eu desenho?</summary>
-    <p>Não. Todo o processamento acontece no seu navegador e nenhum padrão desenhado é salvo ou enviado. Apenas as configurações de modo azul, tema Jurandir e velocidade do traço ficam guardadas no seu aparelho.</p>
+    <p>Não. Todo o processamento acontece no seu navegador e nenhum padrão desenhado é salvo ou enviado. Apenas as configurações de modo azul, tema Jurandir, velocidade do traço e Auto (ligado ou desligado, quantidade e tamanho escolhido) ficam guardadas no seu aparelho.</p>
   </details>
   <details>
     <summary>Funciona no celular?</summary>
@@ -601,14 +653,23 @@ function randomPattern(exactLen) {
 const EMOJIS = ["🦊","🐙","🦄","🐸","🦉","🐢","🦋","🐳","🦩","🦜","🐝","🦔","🐨","🦁","🐯","🐼","🚀","🛸","🎈","🎸","🎲","🎯","🧩","🪐","🌙","⭐","🌈","🔥","❄️","🍀","🌸","🍓","🍩","🍕","🍦","🧁","🍉","🥑","🍇","🍒","⚡","💎","🔮","🎩","👑","🤖","👽","🎃","🦖","🐲","🦚","🦢","🐬","🦈","🐺","🦇","🌵","🌻","🍄","🪁","🎡","🎢","🏰","🗼","🧸","🪩","🎭","🎨","🧲","🔭","🧪","🛼","🥊","🏹","🎳","🪀","🧿","🪬","🎐","🪅"];
 const SPEED_MIN = 10, SPEED_MAX = 3000, SPEED_DEFAULT = 340;
 let blueMode = false, jurandirMode = false, speedMs = SPEED_DEFAULT;
+let autoMode = false, autoCount = 10, autoSize = 0; // autoSize: 0 = qualquer, 4..9 = tamanho fixo
 try {
   const cfg = JSON.parse(localStorage.getItem("padrao389112-config") || "{}");
   blueMode = !!cfg.blue;
   jurandirMode = !!cfg.jurandir;
   if (cfg.speed >= SPEED_MIN && cfg.speed <= SPEED_MAX) speedMs = cfg.speed;
+  autoMode = !!cfg.auto;
+  if (Number.isInteger(cfg.autoCount) && cfg.autoCount >= 1 && cfg.autoCount <= 999) autoCount = cfg.autoCount;
+  if (cfg.autoSize === 0 || (cfg.autoSize >= 4 && cfg.autoSize <= 9)) autoSize = cfg.autoSize;
 } catch (e) {}
 function saveConfig() {
-  try { localStorage.setItem("padrao389112-config", JSON.stringify({blue: blueMode, jurandir: jurandirMode, speed: speedMs})); } catch (e) {}
+  try {
+    localStorage.setItem("padrao389112-config", JSON.stringify({
+      blue: blueMode, jurandir: jurandirMode, speed: speedMs,
+      auto: autoMode, autoCount: autoCount, autoSize: autoSize
+    }));
+  } catch (e) {}
 }
 function vibrate(pattern) { if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} } }
 const vibrateStroke = () => vibrate(20);
@@ -660,6 +721,8 @@ class PatternView {
     this.onTooShort = (opts && opts.onTooShort) || (() => {});
     this.onPathChange = (opts && opts.onPathChange) || (() => {});
     this.path = []; this.drawing = false; this.pointer = null;
+    this.onPointerDown = null; // tocar na grade (interrompe o Auto)
+    this.onAnimDone = null;    // animação terminou (Auto faz o próximo)
     this.anim = null; this.flashColor = null; this.flashUntil = 0; this.shakeUntil = 0;
     this.finished = false; this.raf = 0;
     this.resize();
@@ -709,6 +772,7 @@ class PatternView {
     this.onPathChange(this.path.slice());
   }
   down(e) {
+    if (this.onPointerDown) this.onPointerDown();
     if (this.anim) return;
     e.preventDefault();
     try { this.canvas.setPointerCapture(e.pointerId); } catch (err) {}
@@ -768,7 +832,12 @@ class PatternView {
   }
   colors(inProgress) {
     if (jurandirMode) {
-      const active = (this.flashColor && performance.now() < this.flashUntil) ? this.flashColor : "#ffffff";
+      // Jurandir + modo azul juntos: branco enquanto faz, azul ao terminar,
+      // vermelho no erro (flash). Na tela de bloqueio (forceDark) fica branco.
+      let active;
+      if (this.flashColor && performance.now() < this.flashUntil) active = this.flashColor;
+      else if (blueMode && !this.forceDark) active = inProgress ? "#ffffff" : "#5b8cff";
+      else active = "#ffffff";
       return {active, idle: "#ffffff", outline: false, jurandir: true};
     }
     const blue = blueMode && !this.forceDark;
@@ -814,6 +883,7 @@ class PatternView {
         shown = this.path; head = null;
         this.onPathChange(shown.slice());
         vibrateConfirm();
+        if (this.onAnimDone) { const cb = this.onAnimDone; this.onAnimDone = null; setTimeout(cb, 0); }
       }
     }
     const c = this.colors(inProgress);
@@ -890,7 +960,61 @@ function updateModeButtons() {
   streakEl.textContent = mode.startsWith("treinar") ? "🔥 sequência: " + streak
     : (mode === "lock-escolher" || mode === "lock-confirmar") ? "mínimo de 4 pontos · simulação no navegador" : "";
 }
+/* ===== Auto: faz N padrões aleatórios sozinho, um depois do outro =====
+   Começa ao FECHAR as configurações com o Auto ligado (não ao abrir o site).
+   Parar: tocar na grade, tocar em Aleatório/emoji/Livre/Treinar/?/⚙️, ou
+   desligar o interruptor. Se estava no Treinar, o Auto é só exibição: não
+   conta como tentativa, não mexe na sequência 🔥 e, ao terminar, volta para
+   o Treinar do jeito que estava. Na Tela de Bloqueio (ou escolhendo o
+   padrão dela) o Auto não roda. */
+let autoSeq = 0, autoRemaining = 0, autoRestore = null;
+function stopAuto(discardRestore) {
+  autoSeq++; autoRemaining = 0; view.onAnimDone = null;
+  if (discardRestore) autoRestore = null;
+}
+function restoreTreinar() {
+  if (!autoRestore) return;
+  mode = autoRestore.mode; trainPattern = autoRestore.trainPattern; streak = autoRestore.streak;
+  autoRestore = null;
+  statusEl.textContent = mode === "treinar-repetir"
+    ? "De volta ao Treinar: repita o padrão 🔁"
+    : "De volta ao Treinar: desenhe o padrão que quer treinar 🎯";
+  updateModeButtons();
+}
+function startAuto() {
+  if (!autoMode || locked || mode.startsWith("lock-")) return;
+  stopAuto(false);
+  if (mode.startsWith("treinar")) {
+    autoRestore = {mode: mode, trainPattern: trainPattern, streak: streak};
+  }
+  clearTimers();
+  mode = "show"; trainPattern = null;
+  updateModeButtons();
+  autoRemaining = autoCount;
+  autoStep(autoSeq);
+}
+function autoStep(seq) {
+  if (seq !== autoSeq || autoRemaining <= 0) return;
+  autoRemaining--;
+  const n = autoCount - autoRemaining;
+  statusEl.textContent = "Auto 🤖 padrão " + n + " de " + autoCount +
+    (autoSize ? " · " + autoSize + " pontos" : "");
+  view.onAnimDone = () => {
+    if (seq !== autoSeq) return;
+    if (autoRemaining > 0) later(() => autoStep(seq), 600); // pausa pra ver cada um
+    else {
+      statusEl.textContent = autoCount === 1
+        ? "Auto terminou: 1 padrão ✅"
+        : "Auto terminou: " + autoCount + " padrões ✅";
+      restoreTreinar(); // se estava no Treinar, volta sem perder a sequência
+    }
+  };
+  view.animatePattern(randomPattern(autoSize));
+}
+view.onPointerDown = () => { if (autoRemaining > 0 || view.onAnimDone) stopAuto(true); };
+
 function showRandom(size) {
+  stopAuto(true);
   clearTimers();
   mode = "show"; trainPattern = null;
   statusEl.textContent = "Um padrão entre os 389.112 possíveis ✨";
@@ -898,12 +1022,14 @@ function showRandom(size) {
   view.animatePattern(randomPattern(size));
 }
 function enterLivre() {
+  stopAuto(true);
   clearTimers(); mode = "livre"; trainPattern = null;
   view.clearPattern();
   statusEl.textContent = "Desenhe livremente — nada fica salvo 🕊️";
   updateModeButtons();
 }
 function enterTreinar() {
+  stopAuto(true);
   clearTimers(); mode = "treinar-escolher"; trainPattern = null; streak = 0;
   view.clearPattern();
   statusEl.textContent = "Desenhe o padrão que quer treinar 🎯";
@@ -1077,6 +1203,7 @@ window.addEventListener("popstate", () => {
   }
 });
 function startLockSetup() {
+  stopAuto(true);
   clearTimers(); mode = "lock-escolher"; lockChosen = null; trainPattern = null;
   view.clearPattern();
   statusEl.textContent = "Tela de Bloqueio: desenhe o padrão de desbloqueio 🔒";
@@ -1108,16 +1235,28 @@ for (let len = 4; len <= 9; len++) {
   sizeList.appendChild(b);
 }
 $("btn-emoji").addEventListener("click", () => {
+  stopAuto(true);
   $("size-title").textContent = launchEmoji + "  Quantos pontos?";
   $("size-overlay").classList.add("open");
 });
 $("size-overlay").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove("open"); });
-$("cfg-overlay").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove("open"); });
+$("cfg-overlay").addEventListener("click", e => { if (e.target === e.currentTarget) closeCfg(true); });
+/* fechar as configurações (botão Fechar, tocar fora ou Esc) com o Auto ligado
+   começa a sequência; Testar e Tela de Bloqueio fecham sem disparar o Auto */
+function closeCfg(runAuto) {
+  const wasOpen = $("cfg-overlay").classList.contains("open");
+  $("cfg-overlay").classList.remove("open");
+  if (!wasOpen) return;
+  normalizeAutoCount();
+  if (runAuto && autoMode) startAuto();
+  else if (runAuto) restoreTreinar();
+}
 
 function applyTheme() {
-  // Jurandir ligado manda no visual; o modo azul fica guardado e volta ao desligar.
+  // Jurandir manda no visual (papel de parede etc.) e o modo azul pode ficar
+  // ligado junto: branco enquanto faz, azul ao terminar, vermelho se errar.
   document.body.classList.toggle("jurandir", jurandirMode);
-  document.body.classList.toggle("blue", blueMode && !jurandirMode);
+  document.body.classList.toggle("blue", blueMode);
   document.querySelector('meta[name="theme-color"]').setAttribute("content",
     jurandirMode ? "#704153" : blueMode ? "#fafaf8" : "#0b1514");
   view.draw(); lockView.draw(); fitPath();
@@ -1146,13 +1285,53 @@ speedSlider.addEventListener("input", () => { speedMs = posToMs(+speedSlider.val
 $("btn-reset-speed").addEventListener("click", () => {
   speedMs = SPEED_DEFAULT; speedSlider.value = msToPos(speedMs); saveConfig(); speedLabel(); vibrateConfirm();
 });
-$("btn-test-speed").addEventListener("click", () => { $("cfg-overlay").classList.remove("open"); showRandom(0); });
-$("btn-lock").addEventListener("click", () => { $("cfg-overlay").classList.remove("open"); startLockSetup(); });
-$("btn-gear").addEventListener("click", () => $("cfg-overlay").classList.add("open"));
-$("cfg-close").addEventListener("click", () => $("cfg-overlay").classList.remove("open"));
+$("btn-test-speed").addEventListener("click", () => { closeCfg(false); showRandom(0); });
+$("btn-lock").addEventListener("click", () => { closeCfg(false); startLockSetup(); });
+$("btn-gear").addEventListener("click", () => { stopAuto(false); $("cfg-overlay").classList.add("open"); });
+$("cfg-close").addEventListener("click", () => closeCfg(true));
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { $("cfg-overlay").classList.remove("open"); $("size-overlay").classList.remove("open"); closeAbout(false); }
+  if (e.key === "Escape") { closeCfg(true); $("size-overlay").classList.remove("open"); closeAbout(false); }
 });
+
+/* ===== Controles do Auto nas configurações ===== */
+const autoCountInput = $("cfg-auto-count");
+function normalizeAutoCount() {
+  let n = parseInt(autoCountInput.value, 10);
+  if (!Number.isFinite(n) || n < 1) n = 10;   // vazio/inválido volta pro padrão
+  if (n > 999) n = 999;
+  autoCount = n;
+  autoCountInput.value = String(n);
+  saveConfig();
+}
+function updateAutoUI() {
+  $("cfg-auto").checked = autoMode;
+  autoCountInput.hidden = !autoMode; // a caixinha aparece ao ativar o Auto
+  autoCountInput.value = String(autoCount);
+  document.querySelectorAll("#auto-choose .choose-btn").forEach(b => {
+    b.classList.toggle("sel", +b.dataset.autoSize === autoSize);
+  });
+  $("auto-choose-sub").textContent = autoSize
+    ? "Só padrões de " + autoSize + " pontos · " + COUNTS[autoSize - 4].toLocaleString("pt-BR") + " possíveis"
+    : "Qualquer padrão, entre os 389.112 possíveis";
+}
+$("cfg-auto").addEventListener("change", e => {
+  autoMode = e.target.checked;
+  if (!autoMode) stopAuto(false); // desligar cancela a sequência
+  saveConfig(); updateAutoUI(); vibrateToggle();
+});
+autoCountInput.addEventListener("input", () => {
+  autoCountInput.value = autoCountInput.value.replace(/[^0-9]/g, "").slice(0, 3);
+  const n = parseInt(autoCountInput.value, 10);
+  if (Number.isFinite(n) && n >= 1) { autoCount = Math.min(999, n); saveConfig(); }
+});
+autoCountInput.addEventListener("blur", normalizeAutoCount);
+document.querySelectorAll("#auto-choose .choose-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    autoSize = +b.dataset.autoSize;
+    saveConfig(); updateAutoUI(); vibrate(15);
+  });
+});
+updateAutoUI();
 
 /* ===== Painel "?" (o conteúdo explicativo/SEO mora aqui dentro) ===== */
 let aboutOpen = false, aboutPushed = false;
@@ -1172,7 +1351,7 @@ function closeAbout(fromPopstate) {
   if (aboutPushed && !fromPopstate) { aboutPushed = false; history.back(); }
   else aboutPushed = false;
 }
-$("btn-help").addEventListener("click", openAbout);
+$("btn-help").addEventListener("click", () => { stopAuto(true); openAbout(); });
 $("about-close").addEventListener("click", () => closeAbout(false));
 aboutDialog.addEventListener("click", e => { // tocar fora do painel fecha
   const r = aboutDialog.getBoundingClientRect();
