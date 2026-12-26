@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://padrao389112.pages.dev/sitemap.xml
